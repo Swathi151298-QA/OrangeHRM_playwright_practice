@@ -1,3 +1,4 @@
+from playwright.sync_api import expect
 class DashBoardPage:
 
     def __init__(self, page):
@@ -9,5 +10,4 @@ class DashBoardPage:
         self.admin_menu.click()
 
     def verify_system_user(self):
-        self.system_user.wait_for(state="visible")
-        return self.system_user.is_visible()
+        expect(self.system_user).to_be_visible()
