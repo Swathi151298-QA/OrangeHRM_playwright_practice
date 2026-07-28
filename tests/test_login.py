@@ -13,13 +13,13 @@ def test_login(page):
 
         page.wait_for_url("**/dashboard/**")
         dashboard.click_admin()
-        assert dashboard.verify_system_user()
+        dashboard.verify_system_user()
 
         pim.pim_click()
-        assert pim.verify_employee_info()
+        pim.verify_employee_info()
 
         leavepage.click_leave()
-        assert leavepage.list_leave()
+        leavepage.list_leave()
         # assert dashboard.verify_system_user()
 
 

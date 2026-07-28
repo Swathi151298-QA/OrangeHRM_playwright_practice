@@ -1,3 +1,4 @@
+from playwright.sync_api import expect
 class LeavePage:
     def __init__(self,page):
         self.page = page
@@ -8,7 +9,7 @@ class LeavePage:
         self.leave_click.click()
     def list_leave(self):
         self.leave_list.wait_for(state = "visible")        
-        return self.leave_list.is_visible()
+        expect(self.leave_list).to_be_visible()
 
 
         

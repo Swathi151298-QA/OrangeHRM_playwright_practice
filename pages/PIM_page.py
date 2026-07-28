@@ -1,3 +1,4 @@
+from playwright.sync_api import expect
 class PIMPage:
     def __init__(self,page):
         self.page = page
@@ -8,6 +9,6 @@ class PIMPage:
         self.pim_menu.click()
     def verify_employee_info(self):
         self.employee_info.wait_for(state="visible")
-        return self.employee_info.is_visible()        
+        expect(self.employee_info).to_be_visible()
 
 
