@@ -6,11 +6,18 @@ def test_admin_title(page):
     login= LoginPage(page)
     login.load()
     login.login("Admin","admin123")
-    dashboard = AdminPage(page)    
-    
     page.wait_for_url("**/dashboard/**")
-    dashboard.click_admin()
-    #dashboard.verify_system_user()
-    dashboard.enter_username("user_123")
-    print("****************Entered username in Admin page**************")
+    admin = AdminPage(page)    
+    
+    
+    admin.click_admin()
+    #admin.verify_system_user()
+    admin.enter_username("Admin")
+    print("******Entered username in Admin page*****")
+    admin.select_user_role(role="Admin")
+    print("******Selected user role in Admin page*****")
+    admin.select_status(status="Enabled")
+    print("******Selected status in Admin page*****")
+    admin.search_button_click()
+    print("******Clicked search button in Admin page*****")
 
