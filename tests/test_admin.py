@@ -16,6 +16,8 @@ def test_admin_title(page):
     print("******Entered username in Admin page*****")
     admin.select_user_role(role="Admin")
     print("******Selected user role in Admin page*****")
+    admin.enter_employee_name(employee_name="manda")
+    print("******Entered employee name in Admin page*****")
     admin.select_status(status="Enabled")
     print("******Selected status in Admin page*****")
     admin.search_button_click()
