@@ -5,9 +5,26 @@ class MyInfoPage:
         self.myinfo_menu = page.get_by_role("link", name= "My Info")
         self.first_name = page.locator("//input[@name='firstName']")
         self.attachment = page.locator("//span[@class='oxd-text oxd-text--span']")
+        self.contact_details = page.get_by_role("link", name = "Contact Details")
+        self.contact_details_heading = page.get_by_role("link", name = "Contact Details")
+        self.city = page.locator("//label[text()='City']/following::div/input[@class='oxd-input oxd-input--active']").first
+        self.submit_button = page.locator("//button[@type='submit']")
+        self.emergency_contact_details = page.get_by_role("link", name = "Emergency Contacts")
+        self.add_emergency = page.locator("//button[normalize-space()='Add']").first
 
     def myinfo_click(self):
         self.myinfo_menu.click()
         expect(self.page.get_by_role("heading", name="PIM")).to_be_visible()
         expect(self.first_name).not_to_have_value("")
         expect(self.attachment).to_be_visible()
+    def contact_details_verify(self, cityvalue):
+        self.contact_details.click()
+        self.contact_details_heading.wait_for(state="visible")
+        self.city.fill(cityvalue)
+        self.submit_button.click()
+        expect(self.page.get_by_text("Successfully Updated")).to_be_visible()
+    def emergency_contact_details_verify(self):
+        self.emergency_contact_details.click()
+        expect(self.page.get_by_role("heading", name="Assigned Emergency Contacts")).to_be_visible()
+        self.add_emergency.click()
+        
