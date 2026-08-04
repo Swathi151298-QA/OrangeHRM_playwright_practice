@@ -27,4 +27,4 @@ class MyInfoPage:
         self.emergency_contact_details.click()
         expect(self.page.get_by_role("heading", name="Assigned Emergency Contacts")).to_be_visible()
         self.add_emergency.click()
-        
+        expect(self.page.get_by_role("heading", name="Save Emergency Contact")).to_be_visible()

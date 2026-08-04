@@ -1,0 +1,7 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","29400","test_admin_user_added","tests","2026-08-03","passed","2026-08-03","","test_admin_useradded","",""
+"","24156","test_actions","tests","2026-08-03","passed","2026-08-03","","test_browser_actions","",""
+"","24625","test_login","tests","2026-08-03","passed","2026-08-03","","test_login","",""
+"","42911","test_admin_title","tests","2026-08-03","passed","2026-08-03","","test_admin","",""
+"","22654","test_myinfo_page","tests","2026-08-03","passed","2026-08-03","","test_myinfo_page","",""
+"","5072","test_google","tests","2026-08-03","passed","2026-08-03","","test_google","",""

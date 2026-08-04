@@ -1,0 +1,5 @@
+******Entered username in Admin page*****
+******Selected user role in Admin page*****
+******Entered employee name in Admin page*****
+******Selected status in Admin page*****
+******Clicked search button in Admin page*****
