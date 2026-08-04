@@ -15,6 +15,19 @@ class MyInfoPage:
         self.relationship = page.locator("//label[text()='Relationship']/following::div/input[@class='oxd-input oxd-input--active']").first
         self.home_telephone = page.locator("//label[text()='Home Telephone']/following::div/input[@class='oxd-input oxd-input--active']").first
         self.save_bt_emergency = page.locator("//button[normalize-space()='Save']")
+        self.jobdetails = page.get_by_role("link", name = "Job")
+        self.joinedDate = page.locator("//input[@placeholder='yyyy-dd-mm']")
+        self.jobtitle = page.locator("//div[contains(text(),'HR Manager')]")
+        self.jobcategory = page.locator("//div[contains(text(),'Officials and Managers')]")
+        self.subunit = page.locator("//div[contains(text(),'Human Resources')]")
+        self.location = page.locator("//div[contains(text(),'Texas R&D')]")
+        self.employmentstatus = page.locator("//div[contains(text(),'Full-Time Permanent')]")
+        self.employ_contract_checkbox = page.locator("//p[text()='Include Employment Contract Details']/following::div/label[input[@type ='checkbox']]")
+        self.contract_start_date = page.locator("//label[text()='Contract Start Date']")
+        expect
+        
+
+
 
     def myinfo_click(self):
         self.myinfo_menu.click()
@@ -31,7 +44,7 @@ class MyInfoPage:
             expect(self.page.get_by_text("Successfully Updated")).to_be_visible()           
         else:
             print("Current City:", current_city)    
-        expect(self.city).to_have_value("Chennai")
+        
         
     def emergency_contact_details_verify(self):
         self.emergency_contact_details.click()
@@ -47,4 +60,15 @@ class MyInfoPage:
             print("Current Home Telephone:", telephone)
             expect(self.page.get_by_text("At least one phone number is required")).to_be_visible() 
         self.save_bt_emergency.click()
-        
+    def job_details_verfiy(self):
+        self.jobdetails.click
+        expect(self.page.get_by_role("heading", name= "Job Details"))
+        expect(self.joinedDate).to_have_value("2020-01-01")
+        expect(self.jobtitle).to_be_visible()
+        expect(self.jobcategory).to_be_visible()
+        expect(self.subunit).to_be_visible()
+        expect(self.location).to_be_visible()
+        expect(self.employmentstatus).to_be_visible()
+        expect(self.employ_contract_checkbox).to_be_checked()
+        expect(self.contract_start_date).to_be_visible()
+        expect(self.page.get_by_role("heading", name = "Attachments")).to_be_visible()

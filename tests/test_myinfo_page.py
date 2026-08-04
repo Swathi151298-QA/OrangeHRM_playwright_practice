@@ -9,3 +9,4 @@ def test_myinfo_page(page):
     profile.myinfo_click()
     profile.contact_details_verify()
     profile.emergency_contact_details_verify()
+    profile.job_details_verfiy
