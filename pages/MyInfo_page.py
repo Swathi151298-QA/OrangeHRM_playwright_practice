@@ -8,23 +8,43 @@ class MyInfoPage:
         self.contact_details = page.get_by_role("link", name = "Contact Details")
         self.contact_details_heading = page.get_by_role("link", name = "Contact Details")
         self.city = page.locator("//label[text()='City']/following::div/input[@class='oxd-input oxd-input--active']").first
-        self.submit_button = page.locator("//button[@type='submit']")
+        self.submit_button = page.get_by_role("button", name="Save").first
         self.emergency_contact_details = page.get_by_role("link", name = "Emergency Contacts")
         self.add_emergency = page.locator("//button[normalize-space()='Add']").first
+        self.emergency_name = page.locator("//label[text()='Name']/following::div/input[@class='oxd-input oxd-input--active']").first
+        self.relationship = page.locator("//label[text()='Relationship']/following::div/input[@class='oxd-input oxd-input--active']").first
+        self.home_telephone = page.locator("//label[text()='Home Telephone']/following::div/input[@class='oxd-input oxd-input--active']").first
+        self.save_bt_emergency = page.locator("//button[normalize-space()='Save']")
 
     def myinfo_click(self):
         self.myinfo_menu.click()
         expect(self.page.get_by_role("heading", name="PIM")).to_be_visible()
         expect(self.first_name).not_to_have_value("")
         expect(self.attachment).to_be_visible()
-    def contact_details_verify(self, cityvalue):
+    def contact_details_verify(self):
         self.contact_details.click()
         self.contact_details_heading.wait_for(state="visible")
-        self.city.fill(cityvalue)
-        self.submit_button.click()
-        expect(self.page.get_by_text("Successfully Updated")).to_be_visible()
+        current_city = self.city.input_value()
+        if current_city == "":
+            self.city.fill("Chennai")
+            self.submit_button.click()
+            expect(self.page.get_by_text("Successfully Updated")).to_be_visible()           
+        else:
+            print("Current City:", current_city)    
+        expect(self.city).to_have_value("Chennai")
+        
     def emergency_contact_details_verify(self):
         self.emergency_contact_details.click()
         expect(self.page.get_by_role("heading", name="Assigned Emergency Contacts")).to_be_visible()
         self.add_emergency.click()
         expect(self.page.get_by_role("heading", name="Save Emergency Contact")).to_be_visible()
+        self.emergency_name.fill("prakash")
+        self.relationship.fill("Husband")
+        telephone = self.home_telephone.input_value()
+        if telephone == "":
+            self.home_telephone.fill("1234567890")
+        else:
+            print("Current Home Telephone:", telephone)
+            expect(self.page.get_by_text("At least one phone number is required")).to_be_visible() 
+        self.save_bt_emergency.click()
+        

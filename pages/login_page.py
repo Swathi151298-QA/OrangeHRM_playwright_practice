@@ -5,6 +5,7 @@ class LoginPage:
         
     def load(self):
         self.page.goto("https://opensource-demo.orangehrmlive.com/")
+        
 
     def login(self,user,pwd):      
         self.page.get_by_placeholder("Username").fill(user)
