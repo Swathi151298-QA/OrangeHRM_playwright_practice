@@ -13,7 +13,7 @@ def test_admin_user_added(page):
     admin.click_admin()
 
     admin_user.click_add_button()
-    admin_user.enter_employee_name_text("Charles")
+    admin_user.enter_employee_name_text("ca")
     admin_user.user_role_list(role="Admin")
     admin_user.select_status_list(statuss="Enabled")
     

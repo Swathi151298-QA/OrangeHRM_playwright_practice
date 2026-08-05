@@ -23,9 +23,11 @@ class MyInfoPage:
         self.location = page.locator("//div[contains(text(),'Texas R&D')]")
         self.employmentstatus = page.locator("//div[contains(text(),'Full-Time Permanent')]")
         self.employ_contract_checkbox = page.locator("//p[text()='Include Employment Contract Details']/following::div/label[input[@type ='checkbox']]")
+        #self.check_box = page.get_by_role("checkbox", name="Include Employment Contract Details").check()
         self.contract_start_date = page.locator("//label[text()='Contract Start Date']")
-        expect
-        
+        self.qualifications = page.get_by_role("link", name = "Qualifications")
+        self.add_work_exp = page.locator("//button[normalize-space()='Add']").first
+        self.record_work_exp = page.locator("table tbody tr").count()
 
 
 
@@ -72,3 +74,15 @@ class MyInfoPage:
         expect(self.employ_contract_checkbox).to_be_checked()
         expect(self.contract_start_date).to_be_visible()
         expect(self.page.get_by_role("heading", name = "Attachments")).to_be_visible()
+        expect(self.page.get_by_text("Accepts up to 1MB")).to_be_visible()
+    def qualifications_verify(self):
+        self.qualifications.click()
+        expect(self.page.get_by_role("heading", name = "Qualifications")).to_be_visible()
+        self.add_work_exp.click()
+        row_count = self.record_work_exp
+        if row_count > 0:
+            print("Work Experience records exist.")
+        else:
+            self.add_work_exp.click()
+            print("No Work Experience records exist.")
+            expect(self.page.get_by_role("heading", name = "Add Work Experience")).to_be_visible()
