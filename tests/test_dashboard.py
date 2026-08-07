@@ -7,4 +7,4 @@ def test_dashboard(page):
     login.load()
     login.login("Admin","admin123")
     dashboard.verify_headings()
-
+    dashboard.verify_quick_launch()
